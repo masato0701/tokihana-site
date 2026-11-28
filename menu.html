@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>メニュー・料金｜つなぐ鍼灸 トキハナ（茨城県潮来市）</title>
   <meta name="description" content="つなぐ鍼灸 トキハナの施術メニュー・料金一覧です。初めての方におすすめの鍼灸＋もみほぐし（60分・90分）や育毛鍼など、お悩みに合わせたコースをご案内します。">
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Serif+JP:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Serif+JP:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root { --bg: #f4f1ea; --card: #ffffff; --main: #4f5d4e; --accent: #a68b67; --text: #2f2d2a; --sub: #6e6a63; --border: #e2ddd3; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,88 +45,120 @@
     .first-time-note { font-size: clamp(0.65rem, 1.3vw, 0.78rem); margin-top: 12px; padding-top: 10px; border-top: 1px solid #eeeae2; text-align: center; white-space: nowrap; letter-spacing: 0.01em; }
 
     /* コース一覧カード */
-    .course-section { background: var(--card); border-radius: 14px; padding: 22px 28px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(0,0,0,0.04); display: flex; align-items: center;　flex-wrap: wrap; gap:12px 24px; }
-    .course-note {width: 100%;font-size: 0.78rem;color: var(--sub);margin-top: 6px;padding-top: 10px;border-top: 1px solid #eeeae2;text-align: right;}
+    .course-section { background: var(--card); border-radius: 14px; padding: 22px 28px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(0,0,0,0.04); display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
     .course-title { font-size: 1.25rem; font-weight: 700; white-space: nowrap; min-width: 115px; text-align: center; }
-    .menu-list { list-style: none; flex: 1; }
+    .course-body { flex: 1; }
+    .menu-list { list-style: none; }
     .menu-item { display: flex; align-items: center; padding: 6px 0; }
     .menu-name { font-size: 1.02rem; font-weight: 500; white-space: nowrap; }
     .menu-line { flex: 1; height: 1px; background: #b8b2a6; margin: 0 14px; }
     .menu-price { font-size: 1.08rem; font-weight: 700; white-space: nowrap; }
     .menu-price span { font-size: 0.9rem; font-weight: 500; margin-left: 1px; }
-    .menu-note {display:block;　font-size: 0.76rem;　color: #6e6a63;　margin-top: 2px; padding-top: 6px;　border-top: 1px dashed #dcd5c9;　line-height: 1.5;}
+
+    /* 注意書き（左寄せ） */
+    .course-note { font-size: 0.78rem; color: var(--sub); margin-top: 6px; padding-top: 10px; border-top: 1px solid #eeeae2; text-align: left; line-height: 1.5; }
+
+    /* ホバー説明（PCでは右側のスペースに表示） */
+    .menu-item { position: relative; cursor: help; outline: none; }
+    .menu-item:hover .menu-name,
+    .menu-item:focus .menu-name { color: var(--accent); }
+
+    .menu-detail {
+      position: absolute;
+      top: 50%;
+      left: calc(100% + 48px);
+      width: 240px;
+      transform: translateY(-50%) translateX(-8px);
+      background: #fff;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      font-weight: 400;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      white-space: normal;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s, visibility .2s;
+      z-index: 10;
+    }
+    .menu-detail::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -7px;
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border-left: 1px solid var(--accent);
+      border-bottom: 1px solid var(--accent);
+      transform: translateY(-50%) rotate(45deg);
+    }
+    .first-time-box { cursor: help; outline: none; }
+    .menu-item:hover .menu-detail,
+    .menu-item:focus .menu-detail,
+    .menu-item:focus-within .menu-detail,
+    .first-time-box:hover .menu-detail,
+    .first-time-box:focus .menu-detail,
+    .first-time-box:focus-within .menu-detail {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(-50%) translateX(0);
+    }
+    .menu-detail strong { display: block; color: var(--accent); margin-bottom: 2px; }
+
+    /* 画面が狭いとき（スマホ・小さいウィンドウ）は、メニューの下に開く */
+    @media (max-width: 1100px) {
+      .menu-item { flex-wrap: wrap; }
+      .menu-detail {
+        position: static;
+        flex-basis: 100%;
+        width: 100%;
+        display: none;
+        transform: none;
+        margin: 6px 0 4px;
+        background: #faf8f3;
+        border: none;
+        border-left: 3px solid var(--accent);
+        border-radius: 0 8px 8px 0;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+      }
+      .menu-detail::before { display: none; }
+      .menu-item:hover .menu-detail,
+      .menu-item:focus .menu-detail,
+      .menu-item:focus-within .menu-detail,
+      .first-time-box:hover .menu-detail,
+      .first-time-box:focus .menu-detail,
+      .first-time-box:focus-within .menu-detail { display: block; transform: none; }
+      .first-time-box .menu-detail { margin-top: 12px; }
+    }
 
     /* トップへ戻るボタン */
     .back-nav { text-align: center; margin-top: 34px; }
     .back-btn { display: inline-block; padding: 13px 54px; background: var(--main); color: #fff; text-decoration: none; border-radius: 30px; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.08em; box-shadow: 0 4px 12px rgba(79,93,78,0.25); transition: 0.25s; }
     .back-btn:hover { opacity: 0.88; }
 
-   /* お問い合わせ・予約ボタン（横並び） */
- /* お問い合わせ・予約ボタン（常に1列横並び） */
-    #area-page02 {
-      margin-top: 42px;
-      padding-top: 32px;
-      border-top: 1px solid #e2ddd3;
-    }
-    .contact-area {
-      display: flex;
-      justify-content: center;
-      align-items: stretch;
-      gap: 12px;
-      flex-wrap: nowrap;
-    }
-    .btn {
-      flex: 1;
-      max-width: 265px;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 68px;
-      padding: 12px 10px;
-      border-radius: 50px;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: bold;
-      text-align: center;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      transition: opacity 0.2s, transform 0.2s;
-    }
-    .btn:hover {
-      opacity: 0.88;
-      transform: translateY(-2px);
-    }
-    .btn-tel {
-      background-color: #5b7869;
-    }
-    .btn-tel span.small {
-      font-size: 0.78rem;
-      font-weight: normal;
-      line-height: 1.2;
-    }
-    .btn-tel span.large {
-      font-size: 1.2rem;
-      letter-spacing: 0.04em;
-      margin-top: 2px;
-    }
-    .btn-line {
-      background-color: #06c755;
-      font-size: 1rem;
-    }
-    .btn-hpb {
-      background-color: #d94b70;
-      font-size: 0.92rem;
-      line-height: 1.35;
-    }
+    /* お問い合わせ・予約ボタン */
+    #area-page02 { margin-top: 42px; padding-top: 32px; border-top: 1px solid #e2ddd3; }
+    .contact-area { display: flex; justify-content: center; align-items: stretch; gap: 12px; flex-wrap: nowrap; }
+    .btn { flex: 1; max-width: 265px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 68px; padding: 12px 10px; border-radius: 50px; color: #ffffff; text-decoration: none; font-weight: bold; text-align: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); transition: opacity 0.2s, transform 0.2s; }
+    .btn:hover { opacity: 0.88; transform: translateY(-2px); }
+    .btn-tel { background-color: #5b7869; }
+    .btn-tel span.small { font-size: 0.78rem; font-weight: normal; line-height: 1.2; }
+    .btn-tel span.large { font-size: 1.2rem; letter-spacing: 0.04em; margin-top: 2px; }
+    .btn-line { background-color: #06c755; font-size: 1rem; }
+    .btn-hpb { background-color: #d94b70; font-size: 0.92rem; line-height: 1.35; }
 
-/* スマホなど狭い画面では縦並びにする場合 */
-@media (max-width: 640px) {
-  .contact-area {
-    flex-direction: column;
-  }
-}
+    /* スマホなど狭い画面 */
     @media (max-width: 640px) {
+      .contact-area { flex-direction: column; }
+      .btn { max-width: none; }
       .header-inner { justify-content: center; }
       .site-nav ul { justify-content: center; gap: 14px; }
       .site-nav a { font-size: 0.84rem; }
@@ -175,7 +207,7 @@
     </div>
 
     <!-- 初めての方枠 -->
-    <section class="first-time-box">
+    <section class="first-time-box" tabindex="0">
       <span class="first-time-badge">初めての方・どれか分からない方はこちら</span>
       <div class="first-time-content">
         <div class="first-time-info">
@@ -185,45 +217,65 @@
         <div class="price-tag">8,500<span>円</span></div>
       </div>
       <p class="first-time-note">※初めての方は、丁寧なカウンセリングのため「問診 ＋30分」のお時間をいただいております。</p>
+      <div class="menu-detail">
+        <strong>初めての方におすすめ</strong>
+        ここに説明文を書きます。どのメニューを選べばいいか分からない方は、まずこちらがおすすめです。
+      </div>
     </section>
 
-     <!-- 60分コース -->
-      <section class="course-section">
-        <div class="course-title">60分コース</div>
-        <div style="flex: 1;">
-          <ul class="menu-list">
-            <li class="menu-item">
-              <span class="menu-name">鍼灸 ＋ もみほぐし</span>
-              <span class="menu-line"></span>
-              <span class="menu-price">8,500<span>円</span></span>
-            </li>
-            <li class="menu-item">
-              <span class="menu-name">もみほぐしのみ</span>
-              <span class="menu-line"></span>
-              <span class="menu-price">8,500<span>円</span></span>
-            </li>
-            <li class="menu-item">
-              <span class="menu-name">再生育毛鍼</span>
-              <span class="menu-line"></span>
-              <span class="menu-price">9,500<span>円</span></span>
-            </li>
-          </ul>
-          <p style="font-size: 11px; color: #6e6a63; margin-top: 6px; line-height: 1.4; white-space: nowrap;">
-            ※幹細胞培養液とダーマローラーの購入が別途必要となります。
-          </p>
-        </div>
-      </section>
+    <!-- 60分コース -->
+    <section class="course-section">
+      <div class="course-title">60分コース</div>
+      <div class="course-body">
+        <ul class="menu-list">
+          <li class="menu-item" tabindex="0">
+            <span class="menu-name">鍼灸 ＋ もみほぐし</span>
+            <span class="menu-line"></span>
+            <span class="menu-price">8,500<span>円</span></span>
+            <div class="menu-detail">
+              <strong>鍼灸 ＋ もみほぐし</strong>
+              ここに説明文を書きます。肩こり・腰痛など、お悩みに合わせて鍼灸ともみほぐしを組み合わせます。
+            </div>
+          </li>
+          <li class="menu-item" tabindex="0">
+            <span class="menu-name">もみほぐしのみ</span>
+            <span class="menu-line"></span>
+            <span class="menu-price">8,500<span>円</span></span>
+            <div class="menu-detail">
+              <strong>もみほぐしのみ</strong>
+              ここに説明文を書きます。
+            </div>
+          </li>
+          <li class="menu-item" tabindex="0">
+            <span class="menu-name">再生育毛鍼</span>
+            <span class="menu-line"></span>
+            <span class="menu-price">9,500<span>円</span></span>
+            <div class="menu-detail">
+              <strong>再生育毛鍼</strong>
+              ここに説明文を書きます。
+            </div>
+          </li>
+        </ul>
+        <p class="course-note">※幹細胞培養液とダーマローラーの購入が別途必要となります。</p>
+      </div>
+    </section>
 
     <!-- 90分コース -->
     <section class="course-section">
       <div class="course-title">90分コース</div>
-      <ul class="menu-list">
-        <li class="menu-item">
-          <span class="menu-name">鍼灸 ＋ もみほぐし</span>
-          <span class="menu-line"></span>
-          <span class="menu-price">11,500<span>円</span></span>
-        </li>
-      </ul>
+      <div class="course-body">
+        <ul class="menu-list">
+          <li class="menu-item" tabindex="0">
+            <span class="menu-name">鍼灸 ＋ もみほぐし</span>
+            <span class="menu-line"></span>
+            <span class="menu-price">11,500<span>円</span></span>
+            <div class="menu-detail">
+              <strong>鍼灸 ＋ もみほぐし（90分）</strong>
+              ここに説明文を書きます。
+            </div>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <div class="back-nav">
@@ -235,13 +287,13 @@
       <div class="contact-area">
         <a href="tel:08034121443" class="btn btn-tel">
           <span class="small">電話をかける</span>
-          <span class="large">080ｰ3412ｰ1443</span>
+          <span class="large">080-3412-1443</span>
         </a>
         <a href="https://lin.ee/ZIXzKbU" target="_blank" rel="noopener noreferrer" class="btn btn-line">
-  LINEで予約する
+          LINEで予約する
         </a>
-       <a href="https://beauty.hotpepper.jp/kr/slnH000783914/" target="_blank" rel="noopener noreferrer" class="btn btn-hpb">
-  ホットペッパービューティーで<br>予約する
+        <a href="https://beauty.hotpepper.jp/kr/slnH000783914/" target="_blank" rel="noopener noreferrer" class="btn btn-hpb">
+          ホットペッパービューティーで<br>予約する
         </a>
       </div>
     </div>
