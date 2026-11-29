@@ -21,17 +21,15 @@
     .site-nav a { text-decoration: none; color: var(--text); font-size: 0.92rem; font-weight: 500; padding-bottom: 4px; transition: 0.2s; }
     .site-nav a:hover, .site-nav a.current { color: var(--accent); border-bottom: 2px solid var(--accent); }
 
-    /* 上部画像 */
-    
+    /* 上部タイトル帯（画像なし・グレージュ） */
+    .page-banner { background: var(--border); color: var(--main); text-align: center; padding: 42px 20px 38px; }
+    .page-banner .en { display: block; font-family: 'Cormorant Garamond', serif; font-size: 2.7rem; font-weight: 600; letter-spacing: 0.14em; line-height: 1.1; }
+    .page-banner .ja-wrap { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px; }
+    .page-banner .ja-line { width: 48px; height: 1px; background: #b8b0a2; }
+    .page-banner .ja { font-family: 'Noto Serif JP', serif; font-size: 1.15rem; font-weight: 500; }
 
     /* メインコンテンツ */
-    .container { max-width: 620px; margin: 0 auto; padding: 55px 20px 80px; }
-    .page-title { text-align: center; margin-bottom: 42px; }
-    .page-title .en { display: block; font-family: 'Cormorant Garamond', serif; font-size: 2.7rem; font-weight: 600; color: var(--main); letter-spacing: 0.14em; line-height: 1.1; }
-    .page-title .ja-wrap { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px; }
-    .page-title .ja-line { width: 48px; height: 1px; background: #c9bfb0; position: relative; }
-    .page-title .ja-line::after { content: ""; display: block; width: 100%; height: 1px; background: #dcd5c9; margin-top: 2px; }
-    .page-title .ja { font-family: 'Noto Serif JP', serif; font-size: 1.15rem; font-weight: 500; color: var(--main); }
+    .container { max-width: 680px; margin: 0 auto; padding: 45px 20px 80px; }
 
     /* カード */
     .info-section { background: var(--card); border-radius: 14px; padding: 24px 28px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(0,0,0,0.04); }
@@ -84,6 +82,8 @@
       .site-nav a { font-size: 0.84rem; }
     }
     @media (max-width: 540px) {
+      .page-banner { padding: 32px 20px 28px; }
+      .page-banner .en { font-size: 2.1rem; }
       .info-section { padding: 20px; }
       .info-item { flex-direction: column; gap: 2px; }
       .info-label { flex: none; }
@@ -110,15 +110,17 @@
     </div>
   </header>
 
-  <main class="container">
-    <div class="page-title">
-      <span class="en">ACCESS</span>
-      <div class="ja-wrap">
-        <span class="ja-line"></span>
-        <h1 class="ja">アクセス・店舗情報</h1>
-        <span class="ja-line"></span>
-      </div>
+  <!-- タイトル帯 -->
+  <div class="page-banner">
+    <span class="en">ACCESS</span>
+    <div class="ja-wrap">
+      <span class="ja-line"></span>
+      <h1 class="ja">アクセス・店舗情報</h1>
+      <span class="ja-line"></span>
     </div>
+  </div>
+
+  <main class="container">
 
     <!-- 店舗基本情報 -->
     <section class="info-section">
@@ -187,7 +189,7 @@
           LINEで問い合わせ<br>または予約する
         </a>
         <a href="https://beauty.hotpepper.jp/kr/slnH000783914/" target="_blank" rel="noopener noreferrer" class="btn btn-hpb">
-          ホットペッパービューティーで<br>予約する
+          ホットペッパー<br>ビューティーで予約する
         </a>
       </div>
     </div>
