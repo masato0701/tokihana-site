@@ -1,1 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>つなぐ鍼灸 トキハナ｜茨城県潮来市の鍼灸院｜話を聴くところから、はじまる鍼灸</title>
+  <meta name="description" content="茨城県潮来市の鍼灸院「つなぐ鍼灸 トキハナ」。腰痛・肩こり・頭痛・食いしばり・眼の疲れなど、からだの不調のご相談に。まずお話を伺い、心とからだをつなげて整えます。夜22時まで営業。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Serif+JP:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #f4f1ea; --card: #ffffff; --main: #4f5d4e; --accent: #a68b67; --text: #2f2d2a; --sub: #6e6a63; --border: #e2ddd3; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Zen Kaku Gothic New', sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; letter-spacing: 0.04em; line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere; }
+    p, li, .info-value, .info-label { text-wrap: pretty; }
+    h1, h2, h3, .lead, .btn, .fbtn { text-wrap: balance; }
+
+    /* ヘッダーナビゲーション */
+    .site-header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1060px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: relative; }
+    .site-logo { font-family: 'Noto Serif JP', serif; font-size: 1.25rem; font-weight: 600; color: var(--main); text-decoration: none; letter-spacing: 0.08em; }
+    .site-nav ul.menu { list-style: none; display: flex; align-items: center; gap: 22px; }
+    .site-nav a { text-decoration: none; color: var(--text); font-size: 0.92rem; font-weight: 500; padding-bottom: 4px; transition: 0.2s; }
+    .site-nav a:hover, .site-nav a.current { color: var(--accent); border-bottom: 2px solid var(--accent); }
+    .site-nav a:focus-visible, .menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* 症状別ドロップダウン */
+    .has-sub { position: relative; }
+    .sub-toggle::after { content: " ▾"; font-size: 0.75em; }
+    .has-sub::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; }
+    .submenu { list-style: none; display: none; position: absolute; top: calc(100% + 10px); left: -16px; min-width: 240px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); padding: 8px 0; z-index: 110; }
+    .has-sub:hover > .submenu, .has-sub.open > .submenu { display: block; }
+    .site-nav .submenu a { display: block; padding: 10px 20px; font-size: 0.9rem; border-bottom: none; }
+    .site-nav .submenu a:hover { background: #faf8f3; color: var(--accent); }
+
+    /* ハンバーガー（スマホ） */
+    .menu-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 20px; padding: 7px 16px; font-family: inherit; font-size: 0.88rem; color: var(--main); cursor: pointer; letter-spacing: 0.08em; }
+
+    /* 上部バナー */
+    .page-banner { background: var(--border); color: var(--main); text-align: center; padding: 56px 20px 50px; }
+    .page-banner .en { display: block; font-family: 'Cormorant Garamond', serif; font-size: 2.7rem; font-weight: 600; letter-spacing: 0.14em; line-height: 1.1; }
+    .page-banner .ja-wrap { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 10px; }
+    .page-banner .ja-line { width: 48px; height: 1px; background: #b8b0a2; }
+    .page-banner h1.ja { font-family: 'Noto Serif JP', serif; font-size: 1.5rem; font-weight: 500; line-height: 1.6; }
+    .page-banner .lead { margin-top: 14px; font-size: 0.95rem; color: var(--sub); font-weight: 700; }
+    .page-banner .contact-area { margin-top: 28px; max-width: 880px; margin-left: auto; margin-right: auto; }
+
+
+    /* 院長写真 */
+    .director { display: flex; align-items: center; gap: 24px; padding-top: 8px; }
+    .director-photo { flex: 0 0 140px; width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 3px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .director-text { flex: 1; }
+    .director-text p:first-child { padding-top: 0; }
+
+    /* 追従する予約バー */
+    body { padding-bottom: 76px; }
+    .float-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: flex; justify-content: center; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,0.96); border-top: 1px solid var(--border); box-shadow: 0 -4px 14px rgba(0,0,0,0.06); transition: transform 0.25s; }
+    .float-bar.is-hidden { transform: translateY(110%); }
+    .fbtn { flex: 1; max-width: 220px; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 8px; border-radius: 30px; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.86rem; line-height: 1.3; }
+    .fbtn:hover { opacity: 0.88; }
+    .fbtn-tel { background-color: #5b7869; }
+    .fbtn-line { background-color: #06c755; }
+    .fbtn-hpb { background-color: #d94b70; }
+    @media (max-width: 540px) { .fbtn { font-size: 0.78rem; } }
+
+    /* メイン */
+    .container { max-width: 860px; margin: 0 auto; padding: 45px 20px 80px; }
+    .info-section { background: var(--card); border-radius: 14px; padding: 26px 36px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(0,0,0,0.04); }
+    .section-title { font-size: 1.25rem; font-weight: 700; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .info-section p { font-size: 0.98rem; font-weight: 500; padding: 6px 0; }
+
+    /* 特徴 */
+    .feature { padding: 14px 0; border-bottom: 1px solid #eeeae2; }
+    .feature:last-child { border-bottom: none; padding-bottom: 4px; }
+    .feature h3 { font-size: 1.02rem; font-weight: 700; color: var(--main); margin-bottom: 2px; }
+    .feature h3 span { font-family: 'Cormorant Garamond', serif; color: var(--accent); font-size: 1.3rem; margin-right: 8px; }
+    .feature p { font-size: 0.93rem; padding: 0; }
+    .feature p.feature-note { font-size: 0.82rem; color: var(--sub); margin-bottom: 4px; }
+
+    /* お悩み */
+    .worry-list { list-style: none; display: block; margin-top: 6px; }
+    .worry-list li { position: relative; padding: 6px 0 6px 18px; font-size: 0.96rem; font-weight: 500; }
+    .worry-list .hl { color: #8c6a3f; font-weight: 700; }
+    .worry-list li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    /* メニュー・店舗情報 */
+    .info-list { list-style: none; }
+    .info-item { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #eeeae2; }
+    .info-item:last-child { border-bottom: none; }
+    .info-label { flex: 1; font-size: 0.98rem; font-weight: 700; color: var(--main); }
+    .info-label.short { flex: 0 0 5.5em; font-size: 0.95rem; }
+    .info-value { flex: 1; font-size: 0.98rem; font-weight: 500; }
+    .info-value.price { flex: 0 0 auto; font-weight: 700; color: var(--accent); white-space: nowrap; }
+    .note { display: block; font-size: 0.78rem; font-weight: 400; color: var(--sub); margin-top: 4px; line-height: 1.5; }
+    .landmark-box { background: #faf8f3; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 0.9rem; line-height: 1.6; margin-top: 10px; }
+    .landmark-box strong { color: var(--accent); font-weight: 700; }
+    .more-link { display: inline-block; margin-top: 12px; color: var(--main); font-weight: 700; font-size: 0.93rem; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* 予約ボタン */
+    #area-page02 { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .contact-area { display: flex; justify-content: center; align-items: stretch; gap: 12px; flex-wrap: nowrap; }
+    .btn { flex: 1; max-width: 265px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 68px; padding: 12px 10px; border-radius: 50px; color: #ffffff; text-decoration: none; font-weight: bold; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: opacity 0.2s, transform 0.2s; }
+    .btn:hover { opacity: 0.88; transform: translateY(-2px); }
+    .btn-tel { background-color: #5b7869; }
+    .btn-tel span.small { font-size: 0.78rem; font-weight: normal; line-height: 1.2; }
+    .btn-tel span.large { font-size: 1.2rem; letter-spacing: 0.04em; margin-top: 2px; }
+    .btn-line { background-color: #06c755; font-size: 1rem; line-height: 1.35; }
+    .btn-hpb { background-color: #d94b70; font-size: 0.92rem; line-height: 1.35; }
+
+    footer { text-align: center; font-size: 0.78rem; color: var(--sub); padding: 0 20px 40px; line-height: 1.8; }
+
+    @media (max-width: 640px) {
+      .contact-area { flex-direction: column; }
+      .btn { max-width: none; }
+      .header-inner { justify-content: space-between; }
+      .menu-toggle { display: block; }
+      .site-nav { width: 100%; }
+      .site-nav ul.menu { display: none; flex-direction: column; align-items: stretch; gap: 0; border-top: 1px solid var(--border); }
+      .site-nav.open ul.menu { display: flex; }
+      .site-nav ul.menu > li > a { display: block; padding: 13px 4px; border-bottom: 1px solid #eeeae2; font-size: 0.92rem; }
+      .site-nav a:hover, .site-nav a.current { border-bottom: 1px solid #eeeae2; }
+      .has-sub::before { display: none; }
+      .submenu { position: static; border: none; box-shadow: none; background: #faf8f3; border-radius: 0; padding: 0; min-width: 0; }
+      .has-sub:hover > .submenu { display: none; }
+      .has-sub.open > .submenu { display: block; }
+      .site-nav .submenu a { padding: 12px 20px; border-bottom: 1px solid #eeeae2; }
+    }
+    @media (max-width: 540px) {
+      .page-banner { padding: 40px 20px 34px; }
+      .page-banner .en { font-size: 2.1rem; }
+      .page-banner h1.ja { font-size: 1.25rem; }
+      .page-banner .ja-line { width: 24px; }
+      .info-section { padding: 20px 18px; }
+      .director { flex-direction: column; text-align: left; }
+      .director-photo { flex: none; align-self: center; }
+      .info-item.stack { flex-direction: column; gap: 2px; }
+      .info-label.short { flex: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 共通ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">つなぐ鍼灸 トキハナ</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu">≡ メニュー</button>
+      <nav class="site-nav" id="nav">
+        <ul class="menu" id="main-menu">
+          <li><a href="index.html" class="current">ホーム</a></li>
+          <!-- ▼ 「初めての方へ」と症状別は、ページができたら「javascript:void(0);」を実際のファイル名に書き換えてください -->
+          <li><a href="javascript:void(0);">初めての方へ</a></li>
+          <li><a href="menu.html">メニュー・料金</a></li>
+          <li class="has-sub">
+            <a href="javascript:void(0);" class="sub-toggle" aria-expanded="false">症状別</a>
+            <ul class="submenu">
+              <li><a href="javascript:void(0);">腰痛・肩こり</a></li>
+              <li><a href="javascript:void(0);">頭痛</a></li>
+              <li><a href="javascript:void(0);">食いしばり・顎の疲れ</a></li>
+              <li><a href="javascript:void(0);">眼の疲れ</a></li>
+              <li><a href="javascript:void(0);">心とからだのご相談</a></li>
+            </ul>
+          </li>
+          <li><a href="access.html">アクセス</a></li>
+          <li><a href="blog.html">ブログ・お知らせ</a></li>
+          <li><a href="voice.html">お客様の声</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- メインビジュアル -->
+  <div class="page-banner">
+    <div class="ja-wrap">
+      <span class="ja-line"></span>
+      <h1 class="ja">話を聴くところから、<br>はじまる鍼灸。</h1>
+      <span class="ja-line"></span>
+    </div>
+    <p class="lead">からだの痛みと心の重さをつなげて聴く。<br>茨城県潮来市の鍼灸院です。</p>
+    <div class="contact-area">
+      <a href="tel:08034121443" class="btn btn-tel">
+        <span class="small">電話をかける</span>
+        <span class="large">080-3412-1443</span>
+      </a>
+      <a href="https://lin.ee/ZIXzKbU" target="_blank" rel="noopener noreferrer" class="btn btn-line">
+        LINEで問い合わせ<br>または予約する
+      </a>
+      <a href="https://beauty.hotpepper.jp/kr/slnH000783914/" target="_blank" rel="noopener noreferrer" class="btn btn-hpb">
+        ホットペッパー<br>ビューティーで予約する
+      </a>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <section class="info-section">
+      <h2 class="section-title">こんなお悩みはありませんか？</h2>
+      <ul class="worry-list">
+        <li><strong class="hl">腰痛・肩こり</strong>が続いている</li>
+        <li><strong class="hl">頭痛</strong>や<strong class="hl">首肩こり・だるさ</strong>が抜けないのが、当たり前になってきている</li>
+        <li><strong class="hl">食いしばり</strong>や<strong class="hl">顎の疲れ</strong>が気になる</li>
+        <li><strong class="hl">眠りが浅く</strong>寝付けない。途中で<strong class="hl">起きてしまう</strong>。寝ても<strong class="hl">疲れがとれない</strong></li>
+        <li>気持ちが<strong class="hl">沈みやすい</strong></li>
+        <li>出先でのことを考えると<strong class="hl">不安になり、体の緊張が強くなる</strong></li>
+        <li>気が付くと、<strong class="hl">グルグルと考え事ばかり</strong>している</li>
+        <li><strong class="hl">薬以外で</strong>、からだを整える方法を探している</li>
+      </ul>
+      <p>通院中・服薬中の方も、お気軽にご相談ください。</p>
+    </section>
+
+    <section class="info-section">
+      <h2 class="section-title">院長より</h2>
+      <div class="director">
+        <img src="director.jpg" alt="院長の写真" class="director-photo" width="140" height="140">
+        <div class="director-text">
+          <p>私自身、約13年前から、適応障害や不眠を経験しました。</p>
+          <p>どこからがその状態なのかは、自分で判断するのがとても難しいものです。私も、振り返ったときに「あのときから、そうなっていたのだな」と、後になって気づきました。一人では気づきにくいことだと、知っています。</p>
+          <p>からだも心も思うようにならない苦しさ、うまく言葉にできない気持ちを、身をもって知っています。</p>
+          <p>だからこそ、トキハナでは、まずお話を聴くことを大切にしています。無理に話さなくても大丈夫です。今のあなたのペースで、ゆっくりお過ごしください。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section">
+      <h2 class="section-title">トキハナの3つの特徴</h2>
+      <div class="feature">
+        <h3><span>01</span>お話を聴かせてください。</h3>
+        <p class="feature-note">（こころとからだの鍼灸を受ける方は、90分～120分）</p>
+        <p>痛みの場所だけでなく、これまでの経過や生活上で困っていること、眠りや気分など、話したい範囲でお伺いします。先に聴くことを大切にしています。聴いてもらえたことも大切な体験です。話したくない日は、無理に話さなくて大丈夫です。</p>
+      </div>
+      <div class="feature">
+        <h3><span>02</span>腰・肩から、首から上の不調まで</h3>
+        <p>腰痛・肩こりをはじめ、頭痛、食いしばり、眼の疲れなど、パソコンやスマホ作業で疲れやすい首から上のお悩みのご相談にも対応しています。</p>
+      </div>
+      <div class="feature">
+        <h3><span>03</span>夜22時まで営業</h3>
+        <p>9:00～22:00（最終受付 20:30）。お仕事帰りにも、ゆっくりお話しいただけます。</p>
+      </div>
+    </section>
+
+    <section class="info-section">
+      <h2 class="section-title">「つなぐ」に込めた想い</h2>
+      <p>私たちは、心とからだを別々のものとして扱い、気づかないふりをしながら過ごしてしまうことがあります。その積み重ねが、日常のちょっとしたトラブルや、生きにくさ、窮屈さにつながっていることも少なくありません。</p>
+      <p>当院では、鍼灸でからだを整えていきます。からだが整ってくると、少しずつ余裕が生まれ、心も整理しやすくなります。</p>
+      <p>だから、心とからだを「つなぐ」。それが、この院名に込めた想いです。</p>
+    </section>
+
+    <section class="info-section">
+      <h2 class="section-title">施術メニュー</h2>
+      <ul class="info-list">
+        <li class="info-item stack">
+          <span class="info-label short">料金</span>
+          <span class="info-value">8,500円～15,000円（60分・90分）
+            <span class="note">鍼灸＋もみほぐし／ルート治療。内容や料金の詳細はメニューページをご覧ください。</span>
+          </span>
+        </li>
+      </ul>
+      <a href="menu.html" class="more-link">メニュー・料金の詳細を見る</a>
+    </section>
+
+    <section class="info-section">
+      <h2 class="section-title">アクセス・店舗情報</h2>
+      <ul class="info-list">
+        <li class="info-item stack">
+          <span class="info-label short">住所</span>
+          <span class="info-value">茨城県潮来市日の出8丁目14－2 プロスパリティ102</span>
+        </li>
+        <li class="info-item stack">
+          <span class="info-label short">営業時間</span>
+          <span class="info-value">9:00～22:00（最終受付 20:30）</span>
+        </li>
+      </ul>
+      <a href="access.html" class="more-link">地図・アクセスの詳細を見る</a>
+    </section>
+
+    <!-- お問い合わせ・予約ボタン -->
+    <div id="area-page02">
+      <div class="contact-area">
+        <a href="tel:08034121443" class="btn btn-tel">
+          <span class="small">電話をかける</span>
+          <span class="large">080-3412-1443</span>
+        </a>
+        <a href="https://lin.ee/ZIXzKbU" target="_blank" rel="noopener noreferrer" class="btn btn-line">
+          LINEで問い合わせ<br>または予約する
+        </a>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000783914/" target="_blank" rel="noopener noreferrer" class="btn btn-hpb">
+          ホットペッパー<br>ビューティーで予約する
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>＊「幸せ鍼灸 まさと院」より院名を変更しました。</p>
+    <p>&copy; つなぐ鍼灸 トキハナ</p>
+  </footer>
+
+  <!-- スクロールしても表示される予約バー -->
+  <div class="float-bar" id="floatBar">
+    <a href="tel:08034121443" class="fbtn fbtn-tel">電話をかける</a>
+    <a href="https://lin.ee/ZIXzKbU" target="_blank" rel="noopener noreferrer" class="fbtn fbtn-line">LINEで予約</a>
+    <a href="https://beauty.hotpepper.jp/kr/slnH000783914/" target="_blank" rel="noopener noreferrer" class="fbtn fbtn-hpb">ホットペッパー<br>で予約</a>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector(".menu-toggle");
+      var nav = document.getElementById("nav");
+      var sub = document.querySelector(".has-sub");
+      var subBtn = document.querySelector(".sub-toggle");
+      toggle.addEventListener("click", function () {
+        var open = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", open);
+      });
+      subBtn.addEventListener("click", function () {
+        var open = sub.classList.toggle("open");
+        subBtn.setAttribute("aria-expanded", open);
+      });
+      document.addEventListener("click", function (e) {
+        if (!sub.contains(e.target)) { sub.classList.remove("open"); subBtn.setAttribute("aria-expanded", "false"); }
+      });
+
+      // 予約バー：ページ上部と下部に予約ボタンが見えているときは隠す
+      var bar = document.getElementById("floatBar");
+      var targets = [document.querySelector(".page-banner .contact-area"), document.getElementById("area-page02")];
+      var visible = [false, false];
+      if ("IntersectionObserver" in window) {
+        targets.forEach(function (el, i) {
+          if (!el) return;
+          new IntersectionObserver(function (entries) {
+            visible[i] = entries[0].isIntersecting;
+            bar.classList.toggle("is-hidden", visible[0] || visible[1]);
+          }).observe(el);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
 
