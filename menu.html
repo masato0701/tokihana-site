@@ -21,21 +21,15 @@
     .site-nav a { text-decoration: none; color: var(--text); font-size: 0.92rem; font-weight: 500; padding-bottom: 4px; transition: 0.2s; }
     .site-nav a:hover, .site-nav a.current { color: var(--accent); border-bottom: 2px solid var(--accent); }
 
-   /* 上部タイトル帯（画像なし・グレージュ） */
-　　.page-banner { background: var(--border); color: var(--main); text-align: center; padding: 42px 20px 38px; }
-　　.page-banner .en { display: block; font-family: 'Cormorant Garamond', serif; font-size: 2.7rem; font-weight: 600; letter-spacing: 0.14em; line-height: 1.1; }
-　　.page-banner .ja-wrap { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px; }
-　　.page-banner .ja-line { width: 48px; height: 1px; background: #b8b0a2; }
-　　.page-banner .ja { font-family: 'Noto Serif JP', serif; font-size: 1.15rem; font-weight: 500; }
-    
+    /* 上部タイトル帯（画像なし・グレージュ） */
+    .page-banner { background: var(--border); color: var(--main); text-align: center; padding: 42px 20px 38px; }
+    .page-banner .en { display: block; font-family: 'Cormorant Garamond', serif; font-size: 2.7rem; font-weight: 600; letter-spacing: 0.14em; line-height: 1.1; }
+    .page-banner .ja-wrap { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px; }
+    .page-banner .ja-line { width: 48px; height: 1px; background: #b8b0a2; }
+    .page-banner .ja { font-family: 'Noto Serif JP', serif; font-size: 1.15rem; font-weight: 500; }
+
     /* メインコンテンツ */
-    .container { max-width: 620px; margin: 0 auto; padding: 55px 20px 80px; }
-    .page-title { text-align: center; margin-bottom: 42px; }
-    .page-title .en { display: block; font-family: 'Cormorant Garamond', serif; font-size: 2.7rem; font-weight: 600; color: var(--main); letter-spacing: 0.14em; line-height: 1.1; }
-    .page-title .ja-wrap { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px; }
-    .page-title .ja-line { width: 48px; height: 1px; background: #c9bfb0; position: relative; }
-    .page-title .ja-line::after { content: ""; display: block; width: 100%; height: 1px; background: #dcd5c9; margin-top: 2px; }
-    .page-title .ja { font-family: 'Noto Serif JP', serif; font-size: 1.15rem; font-weight: 500; color: var(--main); }
+    .container { max-width: 620px; margin: 0 auto; padding: 45px 20px 80px; }
 
     /* 初回おすすめ枠 */
     .first-time-box { background: var(--card); border: 2px solid var(--accent); border-radius: 14px; padding: 26px 28px 20px; margin-bottom: 24px; position: relative; box-shadow: 0 6px 20px rgba(0,0,0,0.04); }
@@ -166,16 +160,16 @@
       .site-nav ul { justify-content: center; gap: 14px; }
       .site-nav a { font-size: 0.84rem; }
     }
-   @media (max-width: 540px) {
-  .page-banner { padding: 32px 20px 28px; }
-  .page-banner .en { font-size: 2.1rem; }
-  .first-time-badge { font-size: 0.76rem; padding: 4px 16px; }
-  .first-time-info h2 { font-size: 1.2rem; }
-  .price-tag { font-size: 1.75rem; }
-  .first-time-note { font-size: 0.62rem; letter-spacing: 0; }
-  .course-section { flex-direction: column; align-items: stretch; gap: 12px; padding: 20px; }
-  .course-title { text-align: left; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-}
+    @media (max-width: 540px) {
+      .page-banner { padding: 32px 20px 28px; }
+    .page-banner .en { font-size: 2.1rem; }
+      .first-time-badge { font-size: 0.76rem; padding: 4px 16px; }
+      .first-time-info h2 { font-size: 1.2rem; }
+      .price-tag { font-size: 1.75rem; }
+      .first-time-note { font-size: 0.62rem; letter-spacing: 0; }
+      .course-section { flex-direction: column; align-items: stretch; gap: 12px; padding: 20px; }
+      .course-title { text-align: left; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    }
   </style>
 </head>
 <body>
@@ -198,14 +192,15 @@
   </header>
 
   <!-- タイトル帯 -->
-<div class="page-banner">
-  <span class="en">PRICE LIST</span>
-  <div class="ja-wrap">
-    <span class="ja-line"></span>
-    <h1 class="ja">料金早見表</h1>
-    <span class="ja-line"></span>
+  <div class="page-banner">
+    <span class="en">PRICE LIST</span>
+    <div class="ja-wrap">
+      <span class="ja-line"></span>
+      <h1 class="ja">料金早見表</h1>
+      <span class="ja-line"></span>
+    </div>
   </div>
-</div>
+
   <main class="container">
 
     <!-- 初めての方枠 -->
