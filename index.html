@@ -46,11 +46,12 @@
     .page-banner .contact-area { margin-top: 28px; max-width: 880px; margin-left: auto; margin-right: auto; }
 
 
-    /* 院長写真 */
-    .director { display: flex; align-items: center; gap: 24px; padding-top: 8px; }
-    .director-photo { flex: 0 0 140px; width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 3px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    .director-text { flex: 1; }
-    .director-text p:first-child { padding-top: 0; }
+   /* 院長写真 */
+.director { display: flex; align-items: center; gap: 24px; padding-top: 8px; }
+.director-photo-wrap { flex: 0 0 140px; width: 140px; height: 140px; border-radius: 50%; overflow: hidden; border: 3px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.director-photo { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.4); transform-origin: 50% 40%; }
+.director-text { flex: 1; }
+.director-text p:first-child { padding-top: 0; }
 
     /* 追従する予約バー */
     body { padding-bottom: 76px; }
@@ -132,7 +133,7 @@
       .page-banner .ja-line { width: 24px; }
       .info-section { padding: 20px 18px; }
       .director { flex-direction: column; text-align: left; }
-      .director-photo { flex: none; align-self: center; }
+      .director-photo-wrap { flex: none; align-self: center; }
       .info-item.stack { flex-direction: column; gap: 2px; }
       .info-label.short { flex: none; }
     }
@@ -210,7 +211,7 @@
 
     <section class="info-section">
       <h2 class="section-title">院長より</h2>
-      <div class="director">
+       <div class="director-photo-wrap">
         <img src="images/IMG_4285.JPG" alt="院長の写真" class="director-photo" width="140" height="140">
         <div class="director-text">
           <p>私自身、約13年前から、適応障害や不眠を経験しました。</p>
