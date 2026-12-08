@@ -46,17 +46,17 @@
     .page-banner .contact-area { margin-top: 28px; max-width: 880px; margin-left: auto; margin-right: auto; }
 
 
-   /* 院長写真 */
-.director { display: flex; align-items: center; gap: 24px; padding-top: 8px; }
-.director-photo-wrap { flex: 0 0 140px; width: 140px; height: 140px; border-radius: 50%; overflow: hidden; border: 3px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-.director-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transform: scale(1.8); transform-origin: 52% 51%; }
-.director-text { flex: 1; }
-.director-text p:first-child { padding-top: 0; }
+    /* 院長写真 */
+    .director { display: flex; align-items: center; gap: 24px; padding-top: 8px; }
+    .director-photo-wrap { flex: 0 0 140px; width: 140px; height: 140px; border-radius: 50%; overflow: hidden; border: 3px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .director-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transform: scale(1.8); transform-origin: 52% 51%; }
+    .director-text { flex: 1; }
+    .director-text p:first-child { padding-top: 0; }
 
     /* 追従する予約バー */
     body { padding-bottom: 76px; }
     .float-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: flex; justify-content: center; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,0.96); border-top: 1px solid var(--border); box-shadow: 0 -4px 14px rgba(0,0,0,0.06); transition: transform 0.25s; }
-    .float-bar.is-hidden { transform: translateY(110%); }
+    .float-bar.is-hidden, body.menu-open .float-bar { transform: translateY(110%); }
     .fbtn { flex: 1; max-width: 220px; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 8px; border-radius: 30px; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.86rem; line-height: 1.3; }
     .fbtn:hover { opacity: 0.88; }
     .fbtn-tel { background-color: #5b7869; }
@@ -97,6 +97,18 @@
     .landmark-box strong { color: var(--accent); font-weight: 700; }
     .more-link { display: inline-block; margin-top: 12px; color: var(--main); font-weight: 700; font-size: 0.93rem; text-decoration: underline; text-underline-offset: 3px; }
 
+    /* よくある質問 */
+    .faq details { border-bottom: 1px solid #eeeae2; }
+    .faq details:last-child { border-bottom: none; }
+    .faq summary { list-style: none; cursor: pointer; position: relative; padding: 14px 34px 14px 34px; font-size: 0.98rem; font-weight: 700; color: var(--main); }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::before { content: "Q"; position: absolute; left: 4px; top: 10px; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; line-height: 1.5; color: var(--accent); }
+    .faq summary::after { content: "＋"; position: absolute; right: 6px; top: 14px; color: var(--accent); font-weight: 400; }
+    .faq details[open] summary::after { content: "－"; }
+    .faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .faq .answer { position: relative; padding: 0 8px 16px 34px; font-size: 0.95rem; font-weight: 500; text-wrap: pretty; }
+    .faq .answer::before { content: "A"; position: absolute; left: 4px; top: -4px; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; line-height: 1.5; color: var(--main); }
+
     /* 予約ボタン */
     #area-page02 { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); }
     .contact-area { display: flex; justify-content: center; align-items: stretch; gap: 12px; flex-wrap: nowrap; }
@@ -117,7 +129,7 @@
       .menu-toggle { display: block; }
       .site-nav { width: 100%; }
       .site-nav ul.menu { display: none; flex-direction: column; align-items: stretch; gap: 0; border-top: 1px solid var(--border); }
-      .site-nav.open ul.menu { display: flex; }
+      .site-nav.open ul.menu { display: flex; max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; }
       .site-nav ul.menu > li > a { display: block; padding: 13px 4px; border-bottom: 1px solid #eeeae2; font-size: 0.92rem; }
       .site-nav a:hover, .site-nav a.current { border-bottom: 1px solid #eeeae2; }
       .has-sub::before { display: none; }
@@ -210,7 +222,7 @@
     </section>
 
     <section class="info-section">
-            <h2 class="section-title">院長より</h2>
+      <h2 class="section-title">院長より</h2>
       <div class="director">
         <div class="director-photo-wrap">
           <img src="images/IMG_4285.JPG" alt="院長の写真" class="director-photo" width="140" height="140">
@@ -219,7 +231,7 @@
           <p>私自身、約13年前から、適応障害や不眠を経験しました。</p>
           <p>どこからがその状態なのかは、自分で判断するのがとても難しいものです。私も、振り返ったときに「あのときから、そうなっていたのだな」と、後になって気づきました。一人では気づきにくいことだと、知っています。</p>
           <p>からだも心も思うようにならない苦しさ、うまく言葉にできない気持ちを、身をもって知っています。</p>
-          <p>だからこそ、トキハナでは、まずお話を聴くことを大切にしています。無理に話さなくても大丈夫です。今のあなたのペースでゆっくりお過ごしください。</p>
+          <p>だからこそ、トキハナでは、まずお話を聴くことを大切にしています。無理に話さなくても大丈夫です。今のあなたのペースで、ゆっくりお過ごしください。</p>
         </div>
       </div>
     </section>
@@ -276,6 +288,30 @@
       <a href="access.html" class="more-link">地図・アクセスの詳細を見る</a>
     </section>
 
+    <section class="info-section faq">
+      <h2 class="section-title">よくある質問</h2>
+      <details>
+        <summary>鍼は痛くありませんか？</summary>
+        <div class="answer">髪の毛ほどの細い鍼を使います。初めての方には、様子を伺いながら、刺激を少なくして行います。慣れている方や、しっかりした刺激がお好きな方には、太めの鍼を使うこともあります。その際は、鍼の経験をお伺いします。</div>
+      </details>
+      <details>
+        <summary>病院に通院中でも受けられますか？</summary>
+        <div class="answer">はい、受けられます。主治医の先生の治療を続けながら、並行して受けてください。お薬の量などについては、主治医にご相談ください。</div>
+      </details>
+      <details>
+        <summary>病院に行っていなくても受けられますか？</summary>
+        <div class="answer">受けられます。ただし、心身の状態によっては、先に医療機関の受診をおすすめすることがあります。</div>
+      </details>
+      <details>
+        <summary>どのくらいの頻度で通えばいいですか？</summary>
+        <div class="answer">1回目から10回目あたりまでは、週に1回をおすすめしています。調子を伺いながら、10日～14日に1回へ間隔を広げ、調子が安定してきたら、3週間～1か月程度の間隔に広げていくことを考えています。お身体の状態やご希望を伺いながら、一緒に決めていきましょう。</div>
+      </details>
+      <details>
+        <summary>施術の後に、しんどく感じることはありますか？</summary>
+        <div class="answer">あります。だるさや眠気が強くなることがあります。緊張が少しゆるんだことによる反応のひとつです。発熱したり、起き上がれないほどだるくなった場合は、ゆっくり過ごしていただき、次の来院の際にお知らせいただくか、LINEでご連絡ください。</div>
+      </details>
+    </section>
+
     <!-- お問い合わせ・予約ボタン -->
     <div id="area-page02">
       <div class="contact-area">
@@ -313,6 +349,7 @@
       var subBtn = document.querySelector(".sub-toggle");
       toggle.addEventListener("click", function () {
         var open = nav.classList.toggle("open");
+        document.body.classList.toggle("menu-open", open);
         toggle.setAttribute("aria-expanded", open);
       });
       subBtn.addEventListener("click", function () {
@@ -340,4 +377,3 @@
   </script>
 </body>
 </html>
-
