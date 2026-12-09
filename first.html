@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>初めての方へ｜つなぐ鍼灸 トキハナ（茨城県潮来市）</title>
+  <link rel="canonical" href="https://masato0701.github.io/tokihana-site/first.html">
+  <meta name="description" content="つなぐ鍼灸 トキハナの初めての方へのご案内。ご予約から来院・施術・次回のご予約までの流れと、よくある質問をまとめています。茨城県潮来市の鍼灸院。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Serif+JP:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f4f1ea; --card:#ffffff; --main:#4f5d4e; --accent:#a68b67; --text:#2f2d2a; --sub:#6e6a63; --border:#e2ddd3; --soft:#faf8f3; --line:#eeeae2; --bar:rgba(244,241,234,0.96);
+      box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { color-scheme: dark; --bg:#1f211e; --card:#2a2d29; --main:#a9bba7; --accent:#c4a77d; --text:#ece8e0; --sub:#a8a39a; --border:#3d403a; --soft:#32352f; --line:#383b35; --bar:rgba(31,33,30,0.96); }
+    }
+    :root[data-theme="dark"] { color-scheme: dark; --bg:#1f211e; --card:#2a2d29; --main:#a9bba7; --accent:#c4a77d; --text:#ece8e0; --sub:#a8a39a; --border:#3d403a; --soft:#32352f; --line:#383b35; --bar:rgba(31,33,30,0.96); }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; letter-spacing: 0.04em; line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere; }
+    body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--card); z-index: 120; }
+    p, .answer { text-wrap: pretty; }
+    h1, h2, h3, .btn { text-wrap: balance; }
+
+    .site-header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 100; }
+    .header-inner { max-width: 1060px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .site-logo { font-family: 'Noto Serif JP', serif; font-size: 1.25rem; font-weight: 600; color: var(--main); text-decoration: none; letter-spacing: 0.08em; }
+    .site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 22px; }
+    .site-nav a { text-decoration: none; color: var(--text); font-size: 0.92rem; font-weight: 500; padding-bottom: 4px; transition: 0.2s; }
+    .site-nav a:hover, .site-nav a.current { color: var(--accent); border-bottom: 2px solid var(--accent); }
+
+    .page-banner { background: var(--border); color: var(--main); text-align: center; padding: 42px 20px 38px; }
+    .page-banner .en { display: block; font-family: 'Cormorant Garamond', serif; font-size: 2.7rem; font-weight: 600; letter-spacing: 0.14em; line-height: 1.1; }
+    .page-banner .ja-wrap { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px; }
+    .page-banner .ja-line { width: 48px; height: 1px; background: var(--sub); opacity: 0.5; }
+    .page-banner .ja { font-family: 'Noto Serif JP', serif; font-size: 1.15rem; font-weight: 500; }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 45px 20px 130px; }
+    .info-section { background: var(--card); border-radius: 14px; padding: 24px 28px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(0,0,0,0.04); }
+    .section-title { font-size: 1.25rem; font-weight: 700; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .info-section p { font-size: 0.98rem; font-weight: 500; padding: 6px 0; }
+
+    .step { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .step:last-child { border-bottom: none; padding-bottom: 4px; }
+    .step h3 { font-size: 1.02rem; font-weight: 700; color: var(--main); margin-bottom: 2px; }
+    .step h3 span { font-family: 'Cormorant Garamond', serif; color: var(--accent); font-size: 1.3rem; margin-right: 8px; }
+    .step p { font-size: 0.95rem; padding: 4px 0; }
+    .step-btn { max-width: 300px; margin-top: 10px; }
+
+    .photos { display: grid; gap: 16px; margin-top: 14px; }
+    .photos figure { margin: 0; }
+    .photos img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+    .photos figcaption { font-size: 0.85rem; color: var(--sub); text-align: center; margin-top: 6px; }
+
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq details:last-child { border-bottom: none; }
+    .faq summary { list-style: none; cursor: pointer; position: relative; padding: 14px 34px; font-size: 0.98rem; font-weight: 700; color: var(--main); }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::before { content: "Q"; position: absolute; left: 4px; top: 10px; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; line-height: 1.5; color: var(--accent); }
+    .faq summary::after { content: "＋"; position: absolute; right: 6px; top: 14px; color: var(--accent); font-weight: 400; }
+    .faq details[open] summary::after { content: "－"; }
+    .faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .faq .answer { position: relative; padding: 0 8px 16px 34px; font-size: 0.95rem; font-weight: 500; }
+    .faq .answer::before { content: "A"; position: absolute; left: 4px; top: -4px; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; line-height: 1.5; color: var(--main); }
+
+    .back-nav { text-align: center; margin-top: 34px; }
+    .back-btn { display: inline-block; padding: 13px 54px; background: var(--main); color: var(--card); text-decoration: none; border-radius: 30px; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.08em; box-shadow: 0 4px 12px rgba(79,93,78,0.25); transition: 0.25s; }
+    .back-btn:hover { opacity: 0.88; }
+
+    .contact-area { display: flex; justify-content: center; align-items: stretch; gap: 12px; flex-wrap: nowrap; }
+    .btn { flex: 1; max-width: 265px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 68px; padding: 12px 10px; border-radius: 50px; color: #fff; text-decoration: none; font-weight: bold; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: opacity 0.2s, transform 0.2s; }
+    .btn:hover { opacity: 0.88; transform: translateY(-2px); }
+    .btn-tel { background-color: #5b7869; }
+    .btn-tel span.small { font-size: 0.78rem; font-weight: normal; line-height: 1.2; }
+    .btn-tel span.large { font-size: 1.2rem; letter-spacing: 0.04em; margin-top: 2px; }
+    .btn-line { background-color: #06c755; font-size: 1rem; line-height: 1.35; }
+    .btn-hpb { background-color: #d94b70; font-size: 0.92rem; line-height: 1.35; }
+
+    #area-page02 { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--bar); border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(0,0,0,0.06); }
+    #area-page02 .contact-area { max-width: 680px; margin: 0 auto; }
+    #area-page02 .btn { min-height: 60px; padding: 8px 10px; }
+    .btn .short { display: none; }
+
+    @media (max-width: 640px) {
+      .btn { max-width: none; }
+      #area-page02 { padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)); }
+      #area-page02 .contact-area { flex-direction: row; gap: 6px; }
+      #area-page02 .btn { min-height: 52px; padding: 6px 4px; font-size: 0.74rem; line-height: 1.3; border-radius: 14px; }
+      #area-page02 .btn-tel span.small { font-size: 0.74rem; font-weight: bold; }
+      #area-page02 .btn-tel span.large { display: none; }
+      #area-page02 .btn .long { display: none; }
+      #area-page02 .btn .short { display: inline; }
+      .container { padding-bottom: 110px; }
+      .header-inner { justify-content: center; }
+      .site-nav ul { justify-content: center; gap: 14px; }
+      .site-nav a { font-size: 0.84rem; }
+    }
+    @media (max-width: 540px) {
+      .page-banner { padding: 32px 20px 28px; }
+      .page-banner .en { font-size: 2.1rem; }
+      .info-section { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">つなぐ鍼灸 トキハナ</a>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="first.html" class="current">初めての方へ</a></li>
+          <li><a href="menu.html">メニュー・料金</a></li>
+          <li><a href="access.html">アクセス</a></li>
+          <li><a href="blog.html">ブログ・お知らせ</a></li>
+          <li><a href="voice.html">お客様の声</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-banner">
+    <span class="en">FIRST VISIT</span>
+    <div class="ja-wrap">
+      <span class="ja-line"></span>
+      <h1 class="ja">初めての方へ</h1>
+      <span class="ja-line"></span>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <section class="info-section">
+      <h2 class="section-title">ごあいさつ</h2>
+      <p>当院のホームページをご覧いただき、ありがとうございます。</p>
+      <p>当院は、「ずっとこのままなのか？」という不安からくる心身の不調を、対話と鍼灸で解きほぐしています。</p>
+      <p>リフレッシュするためには、ゆっくり過ごす時間が不可欠です。忙しくて時間に追われているあなたにこそ、必要な時間だと感じています。</p>
+      <p>ホームページを見てくださっているあなたの力になれたらと思います。どうぞよろしくお願いいたします。</p>
+    </section>
+
+    <section class="info-section">
+      <h2 class="section-title">ご予約の流れ</h2>
+      <div class="step">
+        <h3><span>STEP 1</span>ご予約</h3>
+        <p>下のリンク（ホットペッパービューティー）からご予約いただけます。</p>
+        <p>ホットペッパービューティーからのご予約は、ご登録いただいているアドレスにメールが届きます。日時に間違いがないか、念のためご確認ください。</p>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000783914/" target="_blank" rel="noopener noreferrer" class="btn btn-hpb step-btn">ホットペッパー<br>ビューティーで予約する</a>
+      </div>
+      <div class="step">
+        <h3><span>STEP 2</span>ご来院</h3>
+        <p>ご来院の際は、締め付けの少ない、肘から先と膝から先が出しやすい服装でお越しください。当院にもお着替えがありますので、必要な場合はお声がけください。</p>
+        <p>駐車場は院の入り口前にありますが、わかりにくいため、ご来院の際にご案内いたします。</p>
+      </div>
+      <div class="step">
+        <h3><span>STEP 3</span>お話・触診・施術</h3>
+        <p>お話を伺い、その後、施術をするためにベッドへご案内します。</p>
+        <p>まず仰向けに寝ていただき、手首の脈・頭・お腹・手先足先を触診させていただきます。お身体の状況を知るための大事な確認です。触診の前には、お声がけいたします。</p>
+        <p>終わりましたら、お体の状況をお伝えし、施術に入ります。気になることがありましたら、ご質問ください。</p>
+      </div>
+      <div class="step">
+        <h3><span>STEP 4</span>施術のあと・次回のご予約</h3>
+        <p>施術が終わりましたら、問診の際に感じていたところの変化を伺いながら調整し、施術を終了します。</p>
+        <p>その後、来院頻度のタイミング・回数・期間などをお伝えし、次回のご予約を伺います。</p>
+        <p>次回のご来院の際に、日頃過ごしてみて気づいたことを、覚えている範囲で構いませんので教えてください。</p>
+      </div>
+    </section>
+
+        <section class="info-section">
+      <h2 class="section-title">院内の様子</h2>
+      <div class="photos">
+        <figure>
+          <img src="images/IMG_4243.JPG" alt="施術室の写真。ベッドと観葉植物のある、明るく落ち着いた部屋" width="508" height="339" loading="lazy">
+          <figcaption>施術室</figcaption>
+        </figure>
+        <figure>
+          <img src="images/IMG_4217.JPG" alt="待合スペースの写真。椅子と観葉植物、棚のある、白とやさしい緑を基調にした空間" width="508" height="339" loading="lazy">
+          <figcaption>待合スペース</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="info-section faq">
+      <h2 class="section-title">よくある質問</h2>
+      <details>
+        <summary>鍼は痛くありませんか？</summary>
+        <div class="answer">髪の毛ほどの細い鍼を使います。初めての方には、様子を伺いながら、刺激を少なくして行います。慣れている方や、しっかりした刺激がお好きな方には、太めの鍼を使うこともあります。その際は、鍼の経験をお伺いします。</div>
+      </details>
+      <details>
+        <summary>病院に通院中でも受けられますか？</summary>
+        <div class="answer">はい、受けられます。主治医の先生の治療を続けながら、並行して受けてください。お薬の量などについては、主治医にご相談ください。</div>
+      </details>
+      <details>
+        <summary>病院に行っていなくても受けられますか？</summary>
+        <div class="answer">受けられます。ただし、心身の状態によっては、先に医療機関の受診をおすすめすることがあります。</div>
+      </details>
+      <details>
+        <summary>どのくらいの頻度で通えばいいですか？</summary>
+        <div class="answer">1回目から10回目あたりまでは、週に1回をおすすめしています。調子を伺いながら、10日～14日に1回へ間隔を広げ、調子が安定してきたら、3週間～1か月程度の間隔に広げていくことを考えています。お身体の状態やご希望を伺いながら、一緒に決めていきましょう。</div>
+      </details>
+      <details>
+        <summary>施術の後に、しんどく感じることはありますか？</summary>
+        <div class="answer">あります。だるさや眠気が強くなることがあります。緊張が少しゆるんだことによる反応のひとつです。発熱したり、起き上がれないほどだるくなった場合は、ゆっくり過ごしていただき、次の来院の際にお知らせいただくか、LINEでご連絡ください。</div>
+      </details>
+    </section>
+
+    <div class="back-nav">
+      <a href="index.html" class="back-btn">トップページへ戻る</a>
+    </div>
+
+    <div id="area-page02">
+      <div class="contact-area">
+        <a href="tel:08034121443" class="btn btn-tel">
+          <span class="small">電話をかける</span>
+          <span class="large">080-3412-1443</span>
+        </a>
+        <a href="https://lin.ee/ZIXzKbU" target="_blank" rel="noopener noreferrer" class="btn btn-line">
+          <span class="long">LINEで問い合わせ<br>または予約する</span>
+          <span class="short">LINEで<br>問い合わせ</span>
+        </a>
+        <a href="https://beauty.hotpepper.jp/kr/slnH000783914/" target="_blank" rel="noopener noreferrer" class="btn btn-hpb">
+          <span class="long">ホットペッパー<br>ビューティーで予約する</span>
+          <span class="short">ホットペッパー<br>で予約</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
