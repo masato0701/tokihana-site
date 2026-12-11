@@ -58,6 +58,17 @@
     .ggmap02 { width: 100%; height: 280px; margin-top: 18px; background: #e5dfd5; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
     .ggmap02 iframe { width: 100%; height: 100%; border: 0; display: block; }
 
+    /* お支払い方法 */
+    .payment-title { font-size: 1.25rem; font-weight: 700; padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1px solid var(--border); }
+    .payment-group { padding: 14px 0; border-bottom: 1px solid #eeeae2; }
+    .payment-group:last-child { border-bottom: none; padding-bottom: 0; }
+    .payment-group h3 { display: flex; align-items: center; gap: 8px; font-size: 0.98rem; font-weight: 700; color: var(--main); margin-bottom: 8px; }
+    .payment-group h3 small { font-size: 0.78rem; font-weight: 500; color: var(--sub); margin-left: 2px; }
+    .payment-icon { flex: 0 0 auto; width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .payment-sub { font-size: 0.78rem; font-weight: 700; color: var(--accent); margin: 12px 0 6px; }
+    .payment-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+    .payment-tags li { background: #faf8f3; border: 1px solid var(--border); border-radius: 20px; padding: 2px 12px; font-size: 0.82rem; line-height: 1.6; }
+
     /* トップへ戻るボタン */
     .back-nav { text-align: center; margin-top: 34px; }
     .back-btn { display: inline-block; padding: 13px 54px; background: var(--main); color: #fff; text-decoration: none; border-radius: 30px; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.08em; box-shadow: 0 4px 12px rgba(79,93,78,0.25); transition: 0.25s; }
@@ -184,6 +195,63 @@
       <!-- Googleマップ -->
       <div class="ggmap02">
         <iframe src="https://maps.google.com/maps?q=35.9340972,140.5653619&amp;hl=ja&amp;z=17&amp;output=embed" title="つなぐ鍼灸 トキハナの地図" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <!-- お支払い方法 -->
+    <section class="info-section">
+      <h2 class="payment-title">お支払い方法</h2>
+
+      <div class="payment-group">
+        <h3>
+          <svg class="payment-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+          クレジットカード<small>7ブランド</small>
+        </h3>
+        <ul class="payment-tags">
+          <li>Visa</li><li>Mastercard®</li><li>JCB</li><li>American Express</li><li>Diners Club</li><li>Discover</li><li>UnionPay（銀聯）</li>
+        </ul>
+      </div>
+
+      <div class="payment-group">
+        <h3>
+          <svg class="payment-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5a5 5 0 0 1 0 7M11 6a9 9 0 0 1 0 12M15 3.5a13 13 0 0 1 0 17"/></svg>
+          電子マネー<small>4種類（タッチ決済）</small>
+        </h3>
+        <ul class="payment-tags">
+          <li>iD</li><li>QUICPay / QUICPay＋</li><li>楽天Edy</li><li>Apple Pay</li>
+        </ul>
+      </div>
+
+      <div class="payment-group">
+        <h3>
+          <svg class="payment-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 17l-2 4M16 17l2 4"/><circle cx="9" cy="14" r=".7"/><circle cx="15" cy="14" r=".7"/></svg>
+          交通系電子マネー<small>9種類</small>
+        </h3>
+        <ul class="payment-tags">
+          <li>Kitaca</li><li>Suica</li><li>PASMO</li><li>TOICA</li><li>manaca</li><li>ICOCA</li><li>SUGOCA</li><li>nimoca</li><li>はやかけん</li>
+        </ul>
+      </div>
+
+      <div class="payment-group">
+        <h3>
+          <svg class="payment-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M17 20h4"/></svg>
+          QRコード決済<small>国内・海外多数</small>
+        </h3>
+
+        <p class="payment-sub">国内主要ブランド</p>
+        <ul class="payment-tags">
+          <li>PayPay</li><li>d払い</li><li>楽天ペイ</li><li>au PAY</li><li>COIN+</li><li>J-Coin Pay</li>
+        </ul>
+
+        <p class="payment-sub">Smart Code™（スマートコード）対応ブランド</p>
+        <ul class="payment-tags">
+          <li>メルペイ</li><li>ファミペイ</li><li>銀行Pay（ゆうちょPay、はまPayなど）</li><li>EPOS PAY</li><li>K PLUS</li><li>pring</li><li>atone</li><li>ANA Pay</li><li>ほか多数</li>
+        </ul>
+
+        <p class="payment-sub">海外・インバウンド向けブランド</p>
+        <ul class="payment-tags">
+          <li>Alipay+（Alipay、AlipayHK、Kakao Pay、GCash、Touch'n Go eWallet、TrueMoney など）</li><li>WeChat Pay</li><li>UnionPay（銀聯）QRコード</li>
+        </ul>
       </div>
     </section>
 
