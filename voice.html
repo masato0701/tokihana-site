@@ -321,7 +321,7 @@
     <!-- Googleマップ直通ボタン -->
     <div class="google-review-box">
       <p>Googleマップにもたくさんのご感想をいただいております</p>
-      <a href="https://g.page" target="_blank" rel="noopener noreferrer" class="btn-google">
+      <a href="https://g.page/r/CWWyRM_1SimsEAE/review" target="_blank" rel="noopener noreferrer" class="btn-google">
         Googleマップで口コミを見る・投稿する →
       </a>
     </div>
@@ -348,6 +348,52 @@
       </div>
     </div>
   </main>
+
+<!-- お客様の声 ページ分け -->
+<style>
+  .pager { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .pager button { min-width: 42px; height: 42px; padding: 0 14px; border: 1px solid var(--main); border-radius: 30px; background: var(--card); color: var(--main); font: inherit; cursor: pointer; }
+  .pager button[aria-current="page"] { background: var(--main); color: #fff; }
+  .pager button:disabled { opacity: 0.35; cursor: default; }
+  .voice-card { scroll-margin-top: 130px; }
+</style>
+<script>
+(function () {
+  var PER_PAGE = 5; // 1ページに表示する件数
+  var cards = document.querySelectorAll('.voice-card');
+  var box = document.querySelector('.google-review-box');
+  var total = Math.ceil(cards.length / PER_PAGE);
+  if (total < 2 || !box) return;
+
+  var pager = document.createElement('nav');
+  pager.className = 'pager';
+  pager.setAttribute('aria-label', 'お客様の声のページ切り替え');
+  box.parentNode.insertBefore(pager, box); // Googleボタンの上に置く
+
+  function show(page, scroll) {
+    cards.forEach(function (card, i) {
+      card.hidden = Math.floor(i / PER_PAGE) !== page - 1;
+    });
+    pager.innerHTML = '';
+    add('‹ 前へ', page - 1, page === 1);
+    for (var n = 1; n <= total; n++) add(n, n, false, n === page);
+    add('次へ ›', page + 1, page === total);
+    if (scroll) cards[(page - 1) * PER_PAGE].scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function add(label, page, disabled, current) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.disabled = disabled;
+    if (current) b.setAttribute('aria-current', 'page');
+    b.onclick = function () { show(page, true); };
+    pager.appendChild(b);
+  }
+
+  show(1, false);
+})();
+</script>
 
 </body>
 </html>
